@@ -1,7 +1,7 @@
 {
   "name": "sthings-dev",
   "description": "Build and release stuttgart-things Go services: repo bootstrap like claims/pvectl, start at v0.1.0, Go tests via Dagger",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "stuttgart-things"
   },

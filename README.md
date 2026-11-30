@@ -39,7 +39,7 @@ Claude Code is offered the marketplace and the plugins:
 
 | Plugin | Skills | For |
 | --- | --- | --- |
-| [`sthings-dev`](plugins/sthings-dev) | `go-service-bootstrap`, `semver-start-v0`, `dagger-go-test` | building and releasing Go services like claims/pvectl |
+| [`sthings-dev`](plugins/sthings-dev) | `go-service-bootstrap`, `semver-start-v0`, `dagger-go-test`, `/wt`; hooks: format/lint after edits, SOPS guard | building and releasing Go services like claims/pvectl |
 | [`labul`](plugins/labul) | `labul-template-round`, `pvectl` | LabUL Proxmox: template round, pvectl for agents |
 | [`portal`](plugins/portal) | `portal-lookup`, `portal-vm-status`, `portal-templates` | the developer portal (Backstage) through its MCP server: owners, docs, templates, live VM state |
 
@@ -59,12 +59,15 @@ passwords, tokens, lab endpoints/IPs or Vault paths. They name credential
 plugins/<plugin>/
   .claude-plugin/plugin.json   # name, version, description
   skills/<skill>/SKILL.md      # frontmatter name + description (when to load), then the procedure
+  hooks/hooks.json             # optional: hooks, scripts next to it via ${CLAUDE_PLUGIN_ROOT}
   README.md
 .claude-plugin/marketplace.json  # lists the plugins
 ```
 
 - Test locally without installing: `claude --plugin-dir plugins/<plugin>`.
 - Validate: `claude plugin validate .` and `claude plugin validate plugins/<plugin>` (also in CI).
+- A skill only the user should start (a slash command) gets
+  `disable-model-invocation: true` in its frontmatter, e.g. `sthings-dev:wt`.
 - A new skill is a new folder under `skills/`; a new plugin also needs an entry in `marketplace.json`.
 - **Release:** bump `version` in `plugin.json` (a new plugin starts at `0.1.0`).
   After the merge, `claude plugin tag plugins/<plugin> --push` tags it as `<plugin>--v<version>`.
