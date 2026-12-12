@@ -10,6 +10,7 @@ everyday platform work, versioned and installed with `/plugin`.
 /plugin install sthings-dev@stuttgart-things
 /plugin install labul@stuttgart-things
 /plugin install portal@stuttgart-things
+/plugin install harvester@stuttgart-things
 ```
 
 Or from the shell: `claude plugin marketplace add stuttgart-things/claude-plugins`,
@@ -41,6 +42,7 @@ Claude Code is offered the marketplace and the plugins:
 | --- | --- | --- |
 | [`sthings-dev`](plugins/sthings-dev) | `go-service-bootstrap`, `semver-start-v0`, `dagger-go-test`, `/wt`; hooks: format/lint after edits, SOPS guard | building and releasing Go services like claims/pvectl |
 | [`labul`](plugins/labul) | `labul-template-round`, `pvectl` | LabUL Proxmox: template round, pvectl for agents |
+| [`harvester`](plugins/harvester) | `harvester-lab-sync` | Harvester Lab (demo lab): catch up with LabUL/LabDA before a lab day |
 | [`portal`](plugins/portal) | `portal-lookup`, `portal-vm-status`, `portal-templates` | the developer portal (Backstage) through its MCP server: owners, docs, templates, live VM state |
 
 In Claude Code the skills are named `<plugin>:<skill>`, e.g.
